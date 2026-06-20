@@ -97,8 +97,8 @@ var cSettings: [CSetting] = [
 	.define("MAX_NAME_COUNT", to: "10000"),
 
 	// SSH transport (exec-based, uses system ssh command)
-	.define("GIT_SSH", to: "1", .when(platforms: [.macOS, .iOS, .linux, .android])),
-	.define("GIT_SSH_EXEC", to: "1", .when(platforms: [.macOS, .iOS, .linux, .android])),
+	.define("GIT_SSH", to: "1", .when(platforms: [.macOS, .linux, .android])),
+	.define("GIT_SSH_EXEC", to: "1", .when(platforms: [.macOS, .linux, .android])),
 
 	// HTTP configuration
 	.define("GIT_HTTPS", to: "1"),
@@ -125,7 +125,7 @@ var cSettings: [CSetting] = [
 var linkerSettings: [LinkerSetting] = []
 
 // Apply platform-specific configuration
-#if os(macOS)
+#if os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
 	// Exclude non-Apple hash backends
 	excludedPaths += [
 		// Builtin SHA1 (collision detection) - not used on Apple, we use CommonCrypto
@@ -162,7 +162,7 @@ var linkerSettings: [LinkerSetting] = []
 		.define("GIT_I18N_ICONV", to: "1"),
 
 		// Define a macro for restricted platforms
-		.define("GIT_NO_PROCESS_SPAWN", .when(platforms: [.tvOS, .watchOS])),
+		.define("GIT_NO_PROCESS_SPAWN", .when(platforms: [.iOS, .tvOS, .watchOS, .visionOS])),
 	]
 
 	linkerSettings += [
